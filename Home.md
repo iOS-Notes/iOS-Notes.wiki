@@ -8,7 +8,7 @@
 ### ObjC
 
 * [[NSNotification]] 探索通知的原理
-* [[Load&&Initialize]] Load&Initialize原理
+* [[Load&Initialize]] Load&Initialize原理
 
 ### 基础
 
