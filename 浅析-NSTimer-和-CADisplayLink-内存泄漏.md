@@ -1,4 +1,4 @@
-# 倒计时的实现
+## 倒计时的实现
 
 * 第一种就是直接在TableView的Cell上使用NSTimer。
 * 第二种是将NSTimer添加到当前线程所对应的RunLoop中的commonModes中。
