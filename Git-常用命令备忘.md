@@ -28,6 +28,7 @@ git tag -d 2.333
 
 ```
 git push origin :refs/tags/2.333
+git push origin --delete tag 2.333
 ```
 
 # 4.同步本地与远程分支
