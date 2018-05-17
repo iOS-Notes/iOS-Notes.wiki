@@ -1,1 +1,1 @@
-(获取LLVM的源码)![https://opensource.apple.com/tarballs/clang/clang-800.0.42.1.tar.gz]
+[获取LLVM的源码](https://opensource.apple.com/tarballs/clang/clang-800.0.42.1.tar.gz)
