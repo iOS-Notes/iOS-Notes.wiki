@@ -47,6 +47,26 @@
 
 通知中心默认是以同步的方式发送通知的，也就是说，当一个对象发送了一个通知，**只有当该通知的所有接受者都接受到了通知中心分发的通知消息并且处理完成后，发送通知的对象才能继续执行接下来的方法。**
 
+### iOS 9 NSNotificationCenter 无需手动移除观察者
+
+众所周知，在观察者对象释放之前，需要调用 `removeObserver` 方法，将观察者从通知中心移除，否则程序可能会出现崩溃。其实，从 `iOS 9` 开始，即使不移除观察者对象，程序也不会出现异常。这是为什么呢？我们先了解一下，为什么 `iOS 9` 之前需要手动移除观察者对象。
+
+在 `MRC` 时代，观察者注册时，通知中心并不会对观察者对象做 `retain` 操作，而是对观察者对象进行 `unsafe_unretained` 引用。
+
+```
+// for attribute
+@property (unsafe_unretained) NSObject *unsafeProperty;
+// for variables
+NSObject *__unsafe_unretained unsafeReference;
+
+```
+
+不安全引用（`unsafe reference`）和弱引用 (`weak reference`) 类似，它并不会让被引用的对象保持存活，但是和弱引用不同的是，当被引用的对象释放的时，不安全引用并不会自动被置为 `nil`，这就意味着它变成了野指针，而对野指针发送消息会导致程序崩溃。
+
+> If your app targets iOS 9.0 and later or macOS 10.11 and later, you don't need to unregister an observer in its dealloc method.
+
+而在 `iOS 9` 以后，通知中心持有的是注册者的 `weak` 指针，这时即使不对通知进行手动移除，指针也会在注册者被回收后自动置空。但是，通过 `-[NSNotificationCenter addObserverForName:object:queue:usingBlock]` 方法注册的观察者依然需要手动的释放，因为通知中心对它们持有的是强引用。
+
 #### NSNotification在多线程中使用
 
 在主线程中注册观察者，在子线程中发送通知，是发送通知的线程处理的通知事件
