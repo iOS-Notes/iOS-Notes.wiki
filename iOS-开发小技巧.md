@@ -21,4 +21,5 @@ self.layer.allowsEdgeAntialiasing = YES;
 
 imagView的UIContentMode的显示方式
 
-![](https://github.com/iOS-Strikers/iOS-Analyze/blob/master/resource/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202018-02-24%2015.37.50.png)
+![](https://github.com/iOS-Advanced/iOS-Advanced/blob/master/resource/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202018-02-24%2015.37.50.png)
+
