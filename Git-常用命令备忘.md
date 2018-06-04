@@ -84,7 +84,8 @@ git push -u origin master
 git merge --abort #如果Git版本 >= 1.7.4
 git reset --merge #如果Git版本 >= 1.6.1
 ```
-Note: 在合并之前要保证没有未提交的文件，如果有未提交的文件但现在又不想提交，用stash命令暂存。
+注意：
+在合并之前要保证没有未提交的文件，如果有未提交的文件但现在又不想提交，用stash命令暂存。
 
 暂存命令stash使用
 ```
@@ -102,4 +103,26 @@ git cherry-pick 626335 #将某次commit的更改应用到当前版本
 git cherry-pick …
 git push origin HEAD --force  #强制提交
 ```
-Note：如果是撤销某次提交，可以用revert命令，git revert是生成一个新的提交来撤销某次提交，此次提交之前的commit都会被保留; git reset是回到某次提交，提交及之前的commit都会被保留，但是此次之后的修改都会被退回到暂存区
+注意：
+如果是撤销某次提交，可以用revert命令，git revert是生成一个新的提交来撤销某次提交，此次提交之前的commit都会被保留; git reset是回到某次提交，提交及之前的commit都会被保留，但是此次之后的修改都会被退回到暂存区。
+
+# 12.Git重命名仓库、修改远程仓库地址、修改仓库配置
+
+给本地和远程仓库重命名
+
+```
+### 1.重命名本地分支
+git branch -m new-name  #如果当前在要重命名的分支
+git branch -m old-name new-name #如果当前不在要重命名的分支
+
+### 2.删除远程旧名称分支并且push新名称分支
+git push origin :old-name new-name
+
+### 3.关联新名称的本地分支和远程分支
+git push origin -u new-name
+```
+
+修改远程仓库地址
+```
+git remote set-url origin [url]
+```
