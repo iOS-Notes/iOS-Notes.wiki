@@ -1,8 +1,8 @@
 ### 如何快速的查看一段代码的执行时间。
 
 ```
-#define TICK   NSDate *startTime = [NSDate date]
-#define TOCK   NSLog(@"Time: %f", -[startTime timeIntervalSinceNow])
+#define TICK   NSDate *startTime = [NSDate date];
+#define TOCK   NSLog(@"Time: %f", -[startTime timeIntervalSinceNow]);
 ```
 
 在想要查看执行时间的代码的地方进行这么处理
