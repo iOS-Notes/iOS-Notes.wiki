@@ -77,3 +77,29 @@ git remote add origin https://git.coding.net/eyrefree/xxx.git
 git push -u origin master
 ```
 
+# 11.Git取消合并(merge)、暂存修改(stash)、回退到某个版本(reset)的使用方法
+
+例如：取消某次合并
+```
+git merge --abort #如果Git版本 >= 1.7.4
+git reset --merge #如果Git版本 >= 1.6.1
+```
+Note: 在合并之前要保证没有未提交的文件，如果有未提交的文件但现在又不想提交，用stash命令暂存。
+
+暂存命令stash使用
+```
+git stash #将本地修改暂时存储起来
+git stash list #查看暂存的信息
+git stash pop  #应用最近一次暂存的内容
+git stash apply stash@{1} #应用指定版本的暂存内容
+git stash clear  #清空暂存栈
+```
+
+回退到某个版本并应用指定的几次提交
+```
+git reset --hard 1d7444 #回退到某个版本
+git cherry-pick 626335 #将某次commit的更改应用到当前版本
+git cherry-pick …
+git push origin HEAD --force  #强制提交
+```
+Note：如果是撤销某次提交，可以用revert命令，git revert是生成一个新的提交来撤销某次提交，此次提交之前的commit都会被保留; git reset是回到某次提交，提交及之前的commit都会被保留，但是此次之后的修改都会被退回到暂存区
