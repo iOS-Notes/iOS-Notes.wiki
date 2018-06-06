@@ -163,3 +163,17 @@ storeWeak(id *location, objc_object *newObj)
 }
 ```
 查看源码，`storeWeak()` 函数是一个模板函数。
+
+
+释放时，调用objc_clear_deallocating函数。objc_clear_deallocating函数首先根据对象地址获取所有weak指针地址的数组，然后遍历这个数组把其中的数据设为nil，最后把这个entry从weak表中删除，最后清理对象的记录。
+
+1、调用objc_release
+2、因为对象的引用计数为0，所以执行dealloc
+3、在dealloc中，调用了_objc_rootDealloc函数
+4、在_objc_rootDealloc中，调用了object_dispose函数
+5、调用objc_destructInstance
+6、最后调用objc_clear_deallocating,详细过程如下：
+   a. 从weak表中获取废弃对象的地址为键值的记录
+   b. 将包含在记录中的所有附有 weak修饰符变量的地址，赋值为   nil
+   c. 将weak表中该记录删除
+   d. 从引用计数表中删除废弃对象的地址为键值的记录
