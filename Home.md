@@ -1,28 +1,31 @@
-# iOS开发
+# sunjinshuai Blog
+<p align='center'>
+<img src='https://github.com/iOS-Advanced/iOS-Advanced/blob/master/resource/background-cover.jpg'>
+</p>
+<p align='center'>
+<a href="https://weibo.com/u/5113807465"><img src="https://img.shields.io/badge/weibo-@sunjinshuai-f974ce.svg?style=flat&colorA=f4292e"></a>
+<a href="https://juejin.im/user/59c4495ef265da065b66b2a8"><img src="https://img.shields.io/badge/掘金-@sunjinshuai-fd6f32.svg?style=flat&colorA=1970fe"></a>
+<a href="https://www.jianshu.com/u/16d7ec797c31"><img src="https://img.shields.io/badge/简书-@sunjinshuai-b561fe.svg?style=flat&colorA=ed6f59"></a>
+<img src="https://img.shields.io/badge/PR-welcome%20!-brightgreen.svg?colorA=a0cd34">
+</p>
 
-### UIKit
+## 📖 目录
+Latest：[浅析 NSTimer 和 CADisplayLink 内存泄漏](https://github.com/iOS-Advanced/iOS-Advanced/wiki/%E6%B5%85%E6%9E%90-NSTimer-%E5%92%8C-CADisplayLink-%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F)
 
-* [[UIScrollView]] 探索 UIScrollView 的原理
-* [[iOS AutoLayout 中 Label 的"抗拉伸"和"抗压缩"]] AutoLayout 中 Label 的"抗拉伸"和"抗压缩"
+## 📱 iOS
+| Topic | Version | Article |
+|:-------:|:-------:|:------|
+|基础知识|| [浅析 NSTimer 和 CADisplayLink 内存泄漏](https://github.com/iOS-Advanced/iOS-Advanced/wiki/%E6%B5%85%E6%9E%90-NSTimer-%E5%92%8C-CADisplayLink-%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F)|
+|UIKit|| [如何手动实现一个 UIScrollView](https://github.com/iOS-Advanced/iOS-Advanced/wiki/%E5%A6%82%E4%BD%95%E6%89%8B%E5%8A%A8%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA-UIScrollView)|
+|内存管理|| |
+|APM|| |
+|Runtime|| |
 
-### ObjC
+## ♥️ 感谢
 
-* [[NSNotification]] 探索通知的原理
-* [[Load 和 Initialize]] Load&Initialize 原理
-* [[手动实现 KVO]] 手动实现 KVO
+感谢您的 Star，感谢您的阅读！
 
-### 基础
+## ❗️ 勘误
 
-* [[浅析 NSTimer 和 CADisplayLink 内存泄漏]] 浅析 NSTimer & CADisplayLink 内存泄漏
-
-### 小技巧
-
-* [[iOS 开发小技巧]] iOS 开发小技巧
-
-### 工具
-
-* [[MarkDown]] MarkDown
-* [[Git 常用命令备忘]] Git 常用命令备忘
-
-
++ 如果在文章中发现了问题，欢迎提交 PR 或者 issue，欢迎大神们多多指点🙏🙏🙏
 
