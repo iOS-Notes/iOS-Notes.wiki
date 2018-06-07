@@ -62,6 +62,5 @@ Run `update_xcode_plugins --unsign` to fix this.
 update_xcode_plugins --unsign
 ```
 重置，会将之前去除签名验证的Xcode重新获取签名验证。
-
 重启的 `Xcode`，会弹出对话框，选择"Load Bundles"： 
 ![图示](https://github.com/iOS-Advanced/iOS-Advanced/blob/master/resource/Alcatraz/alcatraz_7.png)
