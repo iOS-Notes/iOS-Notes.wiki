@@ -1,6 +1,3 @@
-
-# 浅析 NSTimer & CADisplayLink 内存泄漏
-
 ## 内存泄漏原因
 谈论 `NSTimer & CADisplayLink` 内存泄漏，要理解 `NSTimer & CADisplayLink` 的基础概念，下面通过一个倒计时的实现的 `demo` 进入正题。
 
