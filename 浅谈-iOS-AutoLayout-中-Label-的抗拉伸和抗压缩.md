@@ -1,5 +1,3 @@
-# iOS AutoLayout中Label的"抗拉伸"和"抗压缩"
-
 #### 关键词 `intrinsic content size`
 
 有些控件能通过自己显示的内容计算出需要的 `size`，这个自动计算出来 `size` 就是该控件的固有内容大小。这个大小是和需要显示的内容相关的。`UIButton`、`UILabel` 就是具有固有内容大小属性的控件。`UIButton` 可以根据它的 `title` 字符串长度和需要显示的 `image` 来计算需要的 `size`，`UILabel` 可以根据它的 `text` 来计算。
