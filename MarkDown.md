@@ -87,6 +87,14 @@ __double underscores__
 | zebra stripes | are neat | $1 |
 ```
 
+#### 删除线
+
+文本两端加上两个~~即可，例如：
+~~删除我~~
+```
+~~删除我~~
+```
+
 #### 参考资料
 
 * Markdown官网：<http://daringfireball.net/projects/markdown/>
