@@ -123,8 +123,10 @@ __double underscores__
 
 github 的 Markdown 语法支持添加 emoji 表情，输入不同的符号码（两个冒号包围的字符）可以显示出不同的表情。
 
-比如:blush:，可以显示
-
+比如，:blush:
+```
+:blush:
+```
 
 #### 参考资料
 
