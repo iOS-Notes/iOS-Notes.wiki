@@ -101,6 +101,7 @@ __double underscores__
 复选框列表
 在列表符号后面加上 `[]` 或者 `[x]` 代表选中或者未选中情况
 
+```
 * [x] C
 * [x] C++
 * [x] Java
@@ -108,6 +109,21 @@ __double underscores__
 * [x] Android
 * [ ] C#
 * [ ] .NET
+```
+
+* [x] C
+* [x] C++
+* [x] Java
+* [x] Qt
+* [x] Android
+* [ ] C#
+* [ ] .NET
+
+#### emoji表情
+
+github 的 Markdown 语法支持添加 emoji 表情，输入不同的符号码（两个冒号包围的字符）可以显示出不同的表情。
+
+比如:blush:，可以显示
 
 
 #### 参考资料
