@@ -7,7 +7,7 @@
 ```
 
 #### 文本块
-使用一对各三个的反引号("```")，例如：
+使用一对各三个的反引号(```)，例如：
 
 ```
 我是文本块
@@ -16,7 +16,7 @@
 ```
 
 #### 文字高亮
-文字高亮功能能使行内部分文字高亮，使用一对反引号("`")，例如：
+文字高亮功能能使行内部分文字高亮，使用一对反引号(`)，例如：
 
 `文字高亮`
 
@@ -30,6 +30,19 @@ Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
 > Donec sit amet nisl. Aliquam semper ipsum sit amet velit. Suspendisse
 id sem consectetuer libero luctus adipiscing.
 ```
+
+#### 换行
+
+直接回车不能换行，
+可以在上一行文本后面补两个空格，
+这样下一行的文本就换行了，或者就是在两行文本直接加一个空行，也能实现换行效果，但是这个行间距有点大。
+
+#### 锚点
+锚点(#)，比如：
+
+|语法|效果|
+|---|---|
+|`[回到顶部](#readme)`|[回到顶部](#readme)|
 
 #### 列表
 ##### 无序列表
