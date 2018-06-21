@@ -1,10 +1,17 @@
 `KVO` 全称 `KeyValueObserving` 是 `Objective-C` 对观察者模式`(Observer Pattern)`的实现；`KVO` 提供一种机制，指定一个被观察对象，当被观察对象的某个属性发生更改时，监听对象会获得通知，并作出相应处理；
+
 在 `MVC` 设计架构下的项目，`KVO` 机制很适合实现 `Mode` 模型和 `View` 视图之间的通讯。
 
 `KVO` 和通知都是 `iOS` 中观察者模式的一种实现；
 区别在于，相对于被观察者和观察者之间的关系，`KVO` 是一对一的，而通知一对多的。
 
 # KVO 实现机制
+
+使用KVO分为三个步骤：
+
+通过addObserver:forKeyPath:options:context:方法注册观察者，观察者可以接收keyPath属性的变化事件。
+在观察者中实现observeValueForKeyPath:ofObject:change:context:方法，当keyPath属性发生改变后，KVO会回调这个方法来通知观察者。
+当观察者不需要监听时，可以调用removeObserver:forKeyPath:方法将KVO移除。需要注意的是，调用removeObserver需要在观察者消失之前，否则会导致Crash。
 
 `KVO` 的实现也依赖于 `Objective-C` 强大的 `Runtime` ，`Apple` 的文档有简单提到过 `KVO` 的实现：
 >Automatic key-value observing is implemented using a technique called isa-swizzling... When an observer is registered for an attribute of an object the isa pointer of the observed object is modified, pointing to an intermediate class rather than at the true class ...
