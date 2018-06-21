@@ -7,11 +7,11 @@
 
 # KVO 实现机制
 
-使用KVO分为三个步骤：
+####使用KVO分为三个步骤：
 
-通过addObserver:forKeyPath:options:context:方法注册观察者，观察者可以接收keyPath属性的变化事件。
-在观察者中实现observeValueForKeyPath:ofObject:change:context:方法，当keyPath属性发生改变后，KVO会回调这个方法来通知观察者。
-当观察者不需要监听时，可以调用removeObserver:forKeyPath:方法将KVO移除。需要注意的是，调用removeObserver需要在观察者消失之前，否则会导致Crash。
+* 通过 `addObserver:forKeyPath:options:context:` 方法注册观察者，观察者可以接收 `keyPath` 属性的变化事件。
+* 在观察者中实现 `observeValueForKeyPath:ofObject:change:context:` 方法，当 `keyPath` 属性发生改变后，`KVO` 会回调这个方法来通知观察者。
+* 当观察者不需要监听时，可以调用 `removeObserver:forKeyPath:` 方法将 `KVO` 移除。需要注意的是，调用 `removeObserver` 需要在观察者消失之前，否则会导致 `Crash`。
 
 `KVO` 的实现也依赖于 `Objective-C` 强大的 `Runtime` ，`Apple` 的文档有简单提到过 `KVO` 的实现：
 >Automatic key-value observing is implemented using a technique called isa-swizzling... When an observer is registered for an attribute of an object the isa pointer of the observed object is modified, pointing to an intermediate class rather than at the true class ...
