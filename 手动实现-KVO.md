@@ -111,6 +111,12 @@ withBlock:(ObservingBlock)block;
 * 添加这个观察者；
 
 ```
+/**
+ 1. 通过Method判断是否有这个key对应的selector，如果没有则Crash。
+ 2. 判断当前类是否是KVO子类，如果不是则创建，并设置其isa指针。
+ 3. 如果没有实现，则添加Key对应的setter方法。
+ 4. 将调用对象添加到数组中。
+ */
 - (void)addObserver:(NSObject *)observer
              forKey:(NSString *)key
           withBlock:(ObservingBlock)block {
@@ -156,6 +162,11 @@ withBlock:(ObservingBlock)block;
 第二步，我们先看类名有没有我们定义的前缀。如果没有，我们就去创建新的子类，并通过 `object_setClass()` 修改 `isa` 指针。
 
 ```
+/**
+ 1. 判断是否存在KVO类，如果存在则返回。
+ 2. 如果不存在，则创建KVO类。
+ 3. 重写KVO类的class方法，指向自定义的IMP。
+ */
 - (Class)makeKvoClassWithOriginalClassName:(NSString *)originalClazzName {
     NSString *kvoClazzName = [kKVOClassPrefix stringByAppendingString:originalClazzName];
     Class clazz = NSClassFromString(kvoClazzName);
