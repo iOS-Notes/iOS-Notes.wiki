@@ -21,8 +21,71 @@
 ** `KVO` 是通过 `isa-swizzling` 技术实现的**，当你观察一个对象时，一个新的类会动态被创建。这个类继承自该对象的原本的类，并重写了被观察属性的 `setter` 方法。自然，重写的 `setter` 方法会负责在调用原 `setter` 方法之前和之后，通知所有观察对象值的更改。最后把这个对象的 `isa` 指针 ( `isa` 指针告诉 `Runtime` 系统这个对象的类是什么 ) 指向这个新创建的子类，对象就神奇的变成了新创建的子类的实例，被观察对象的 `isa` 指针会指向一个中间类，而不是原来真正的类。
 
 # `KVO` 缺陷
-使用 `KVO` 时，既需要进行注册成为某个对象属性的观察者，还要在合适的时间点将自己移除，在观察者中实现 `observeValueForKeyPath:ofObject:change:context:` 方法，并在方法里判断这次是不是自己要观测的属性发生了变化，并且很重要的一点就是 `KVO` 如果使用不当很容易导致 `Crash`。
+使用 `KVO` 时，既需要进行注册成为某个对象属性的观察者，还要在合适的时间点将自己移除，在观察者中实现 `observeValueForKeyPath:ofObject:change:context:` 方法，并在方法里判断这次是不是自己要观测的属性发生了变化，并且很重要的一点就是 `KVO` 如果使用不当很容易导致 `Crash`。例如，重复 `addObserver` 和 `removeObserver` 导致的 `Crash`，`Observer` 被释放导致的崩溃，`keyPath` 传错导致的崩溃等。
 
+```
+@interface TestKVOViewController ()
+
+@property (nonatomic, strong) Message *message;
+
+@end
+
+@implementation TestKVOViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    self.view.backgroundColor = [UIColor whiteColor];
+    
+    Message *message = [[Message alloc] init];
+    [message addObserver:self forKeyPath:@"text" options:NSKeyValueObservingOptionNew|NSKeyValueObservingOptionOld context:nil];
+    
+    message.text = @"hello object-c";
+    self.message = message;
+}
+
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary<NSKeyValueChangeKey,id> *)change context:(void *)context {
+    if ([keyPath isEqualToString:@"text"]) {
+        NSLog(@"%@", change);
+    }
+}
+
+- (void)dealloc {
+    [self.message removeObserver:self forKeyPath:@"text"];
+    [self.message removeObserver:self forKeyPath:@"text"];
+}
+
+2018-06-21 12:29:03.397434+0800 ImplementKVO[18119:266230] [general] Caught exception during autorelease pool drain NSRangeException: Cannot remove an observer <TestKVOViewController 0x7faf7b502610> for the key path "text" from <Message 0x60400001eef0> because it is not registered as an observer. userInfo: (null)
+2018-06-21 12:29:03.402598+0800 ImplementKVO[18119:266230] *** Terminating app due to uncaught exception 'NSRangeException', reason: 'Cannot remove an observer <TestKVOViewController 0x7faf7b502610> for the key path "text" from <Message 0x60400001eef0> because it is not registered as an observer.'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x000000010efa11e6 __exceptionPreprocess + 294
+	1   libobjc.A.dylib                     0x000000010e636031 objc_exception_throw + 48
+	2   CoreFoundation                      0x000000010f016975 +[NSException raise:format:] + 197
+	3   Foundation                          0x000000010e061e43 -[NSObject(NSKeyValueObserverRegistration) _removeObserver:forProperty:] + 488
+	4   Foundation                          0x000000010e061c03 -[NSObject(NSKeyValueObserverRegistration) removeObserver:forKeyPath:] + 84
+	5   ImplementKVO                        0x000000010dd2de9c -[TestKVOViewController dealloc] + 172
+	6   UIKit                               0x000000010f406f74 __destroy_helper_block_.150 + 80
+	7   libsystem_blocks.dylib              0x0000000112a7098a _Block_release + 111
+	8   UIKit                               0x000000010f4e01e5 -[UIViewAnimationBlockDelegate .cxx_destruct] + 58
+	9   libobjc.A.dylib                     0x000000010e634920 _ZL27object_cxxDestructFromClassP11objc_objectP10objc_class + 127
+	10  libobjc.A.dylib                     0x000000010e640502 objc_destructInstance + 124
+	11  libobjc.A.dylib                     0x000000010e640539 object_dispose + 22
+	12  libobjc.A.dylib                     0x000000010e64aa6e _ZN11objc_object17sidetable_releaseEb + 202
+	13  CoreFoundation                      0x000000010ef0464d -[__NSDictionaryI dealloc] + 125
+	14  libobjc.A.dylib                     0x000000010e64aa6e _ZN11objc_object17sidetable_releaseEb + 202
+	15  libobjc.A.dylib                     0x000000010e64b1b2 _ZN12_GLOBAL__N_119AutoreleasePoolPage3popEPv + 860
+	16  CoreFoundation                      0x000000010eeeb136 _CFAutoreleasePoolPop + 22
+	17  CoreFoundation                      0x000000010ef27eae __CFRunLoopRun + 2350
+	18  CoreFoundation                      0x000000010ef2730b CFRunLoopRunSpecific + 635
+	19  GraphicsServices                    0x0000000114119a73 GSEventRunModal + 62
+	20  UIKit                               0x000000010f41e057 UIApplicationMain + 159
+	21  ImplementKVO                        0x000000010dd2dfef main + 111
+	22  libdyld.dylib                       0x00000001129fe955 start + 1
+	23  ???                                 0x0000000000000001 0x0 + 1
+)
+libc++abi.dylib: terminating with uncaught exception of type NSException
+```
 
 # 手动实现 KVO
 
