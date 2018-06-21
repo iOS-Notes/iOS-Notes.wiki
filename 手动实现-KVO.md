@@ -1,4 +1,8 @@
-`KVO` 全称 `KeyValueObserving` 是 `Objective-C` 对观察者模式`(Observer Pattern)`的实现，当被观察对象的某个属性发生更改时，观察者对象会获得通知。
+`KVO` 全称 `KeyValueObserving` 是 `Objective-C` 对观察者模式`(Observer Pattern)`的实现；`KVO` 提供一种机制，指定一个被观察对象，当被观察对象的某个属性发生更改时，监听对象会获得通知，并作出相应处理；
+在 `MVC` 设计架构下的项目，`KVO` 机制很适合实现 `Mode` 模型和 `View` 视图之间的通讯。
+
+`KVO` 和通知都是 `iOS` 中观察者模式的一种实现；
+区别在于，相对于被观察者和观察者之间的关系，`KVO` 是一对一的，而通知一对多的。
 
 # KVO 实现机制
 
