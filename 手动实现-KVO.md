@@ -7,7 +7,7 @@
 
 # KVO 实现机制
 
-####使用KVO分为三个步骤：
+#### 使用KVO分为三个步骤：
 
 * 通过 `addObserver:forKeyPath:options:context:` 方法注册观察者，观察者可以接收 `keyPath` 属性的变化事件。
 * 在观察者中实现 `observeValueForKeyPath:ofObject:change:context:` 方法，当 `keyPath` 属性发生改变后，`KVO` 会回调这个方法来通知观察者。
