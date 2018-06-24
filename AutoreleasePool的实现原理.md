@@ -8,4 +8,4 @@
 
 在没有手动加入`autoreleasepool`的情况下，`autorelease`对象是在当前的`runloop`迭代结束时释放的，而它能够释放的原因是**系统在每个`runloop`迭代中都加入了自动释放池`push`和`pop`**。
 
-当`autoreleasepool`销毁时，在调用堆栈中可以发现，系统调用了`-[NSAutoreleasePool release]`方法，这个方法最终通过调用`AutoreleasePoolPage::pop(void *)`函数来负责对`autoreleasepoo`l中的`autorelease`对象执行`release`操作。
+当`autoreleasepool`销毁时，在调用堆栈中可以发现，系统调用了`-[NSAutoreleasePool release]`方法，这个方法最终通过调用`AutoreleasePoolPage::pop(void *)`函数来负责对`autoreleasepool`中的`autorelease`对象执行`release`操作。
