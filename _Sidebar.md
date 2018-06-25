@@ -1,1 +1,0 @@
-在Mac OS X上安装Python 3v
