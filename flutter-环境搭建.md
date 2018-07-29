@@ -18,7 +18,10 @@ git clone -b beta https://github.com/flutter/flutter.git
 
 ```
 vim ~/.bash_profile
-export PATH=`pwd`/flutter/bin:$PATH
+export PATH=`pwd`/flutter/bin:$PATH 
+(或者)
+# export FLUTTER_HOME=/Users/sunjinshuai/flutter
+# export PATH=$PATH:$FLUTTER_HOME/bin:
 source ~/.bash_profile
 ```
 
@@ -30,3 +33,21 @@ source ~/.bash_profile
 flutter doctor
 ```
 
+该命令检查您的环境并在终端窗口中显示报告，仔细检查命令行输出以获取可能需要安装的其他软件或进一步需要执行的任务，例如：
+
+```
+Doctor summary (to see all details, run flutter doctor -v):
+[✓] Flutter (Channel beta, v0.5.1, on Mac OS X 10.13.6 17G65, locale zh-Hans-CN)
+[✗] Android toolchain - develop for Android devices
+    ✗ Unable to locate Android SDK.
+      Install Android Studio from: https://developer.android.com/studio/index.html
+      On first launch it will assist you in installing the Android SDK components.
+      (or visit https://flutter.io/setup/#android-setup for detailed instructions).
+      If Android SDK has been installed to a custom location, set $ANDROID_HOME to that location.
+[✓] iOS toolchain - develop for iOS devices (Xcode 9.2)
+[✓] Android Studio (version 3.1)
+    ✗ Flutter plugin not installed; this adds Flutter specific functionality.
+    ✗ Dart plugin not installed; this adds Dart specific functionality.
+[!] VS Code (version 1.25.1)
+[✓] Connected devices (2 available)
+```
