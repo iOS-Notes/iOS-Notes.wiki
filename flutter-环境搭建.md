@@ -51,3 +51,25 @@ Doctor summary (to see all details, run flutter doctor -v):
 [!] VS Code (version 1.25.1)
 [✓] Connected devices (2 available)
 ```
+
+解决方法：
+
+在 https://github.com/flutter/flutter/issues/13078 找到了解决方法，其实就是在 `bash_profile` 添加安卓SDK的环境变量即可。
+
+```
+flutter doctor
+
+Doctor summary (to see all details, run flutter doctor -v):
+[✓] Flutter (Channel beta, v0.5.1, on Mac OS X 10.13.6 17G65, locale zh-Hans-CN)
+[!] Android toolchain - develop for Android devices (Android SDK 28.0.1)
+    ✗ Android licenses not accepted.  To resolve this, run: flutter doctor --android-licenses
+[✓] iOS toolchain - develop for iOS devices (Xcode 9.2)
+[✓] Android Studio (version 3.1)
+    ✗ Flutter plugin not installed; this adds Flutter specific functionality.
+    ✗ Dart plugin not installed; this adds Dart specific functionality.
+[!] VS Code (version 1.25.1)
+[✓] Connected devices (2 available)
+
+! Doctor found issues in 2 categories.
+
+```
