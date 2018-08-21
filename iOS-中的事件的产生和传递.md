@@ -6,11 +6,13 @@
 
 # 事件的传递
 * 触摸事件的传递是从父控件传递到子控件
-* 也就是UIApplication->window->寻找处理事件最合适的view
+* 也就是UIApplication->window->寻找处理事件最合适的view。
+
 注意：如果父控件不能接受触摸事件，那么子控件就不可能接收到触摸事件。
 
 # UIView 不能接收触摸事件的三种情况：
 * 不允许交互：userInteractionEnabled = NO
 * 隐藏：如果把父控件隐藏，那么子控件也会隐藏，隐藏的控件不能接受事件
 * 透明度：如果设置一个控件的透明度<0.01，会直接影响子控件的透明度。alpha：0.0~0.01为透明。
+
 注意：默认 UIImageView 不能接受触摸事件，因为不允许交互，即 userInteractionEnabled = NO。所以如果希望 UIImageView 可以交互，需要设置 UIImageView 的 userInteractionEnabled = YES。
