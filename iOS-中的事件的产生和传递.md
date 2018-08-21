@@ -27,8 +27,19 @@
 # hitTest:withEvent:方法
 
 控件通过重写 hitTest:withEvent: 方法，寻找并返回最合适的 view (能够响应事件的那个最合适的view)。
+
 注意：
 * 不管这个控件能不能处理事件，也不管触摸点在不在这个控件上，事件都会先传递给这个控件，随后再调用 hitTest:withEvent: 方法。
 * 如果 hitTest:withEvent: 方法中返回 nil，那么调用该方法的控件本身和其子控件都不是最合适的 view，也就是在自己身上没有找到更合适的 view。那么最合适的 view 就是该控件的父控件。
 
 事件传递给窗口或控件的后，就调用 hitTest:withEvent: 方法寻找更合适的 view。所以先传递事件，再根据事件是否在自己身上能找到更合适的 view。不管子控件是不是最合适的 view，系统默认都要先把事件传递给子控件，然后调用子控件自己的 hitTest:withEvent: 方法验证后才能确认有没有更合适的 view。即便父控件是最合适的 view 了，子控件的 hitTest:withEvent: 方法还是会调用，不然怎么知道有没有更合适的。即，如果确定最终父控件是最合适的view，那么该父控件的子控件的hitTest:withEvent:方法也是会被调用的。
+
+注意：在 hitTest:withEvent: 方法中返回 self 有时候会出现问题：当遍历子控件时，如果触摸点不在子控件A上而是在子控件B上，要求返回子控件A作为最合适的view，如果在 hitTest:withEvent: 方法中返回 self 可能会导致还没有来得及遍历A自己，就有可能已经遍历了点真正所在的view，也就是B。这就导致了返回的不是自己而是触摸点真正所在的 view。所以还是**建议在父控件的 hitTest:withEvent: 中返回子控件作为最合适的 view**。
+
+# 在 hitTest:withEvent: 方法中返回 nil 的含义：
+在 hitTest:withEvent: 方法中返回 nil 的意思是调用当前 hitTest:withEvent: 方法的 view 不是合适的 view，子控件也不是合适的 view，如果同级的兄弟控件也没有合适的 view，那么最合适的 view 就是父控件。
+
+# pointInside:withEvent: 方法
+
+pointInside:withEvent: 方法判断子控件的点在不在当前 view 上（方法调用者的坐标系上）如果返回YES，代表点在方法调用者的坐标系上；返回 NO 代表点不在方法调用者的坐标系上，那么方法调用者也就不能处理事件。
+
