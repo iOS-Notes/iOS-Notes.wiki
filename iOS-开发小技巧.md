@@ -26,6 +26,8 @@ self.layer.allowsEdgeAntialiasing = YES;
 
 ### 九宫格常用的宏
 
+demo地址：https://github.com/iOS-Advanced/iOS-Advanced/tree/master/sourcecode/SudokuDemo
+
 ```
 /**************************无间距****************************/
 /** 设置格子的X坐标
