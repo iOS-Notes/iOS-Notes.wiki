@@ -12,15 +12,12 @@ NSMutableArray<UITouch *> *datas
 * 提高开发规范，减少程序员之间交流
 * 通过集合取出来对象，直接当做泛型对象使用，可以直接使用点语法。
 
-__covariant(协变):用于泛型数据强转类型，可以向上强转，子类可以转成父类 
-
+__covariant(协变):用于泛型数据强转类型，可以向上强转，子类可以转成父类 \n
 __contravariant(逆变):用于泛型数据强转类型，可以向下强转，父类可以转成子类
 
 例如：
 
 ```
-// 第一步 声明泛型
-
 // __covariant 协变，子类转父类；泛型名字是ObjectType
 @interface Person<__covariant ObjectType> :NSObject
 
@@ -45,11 +42,10 @@ __contravariant(逆变):用于泛型数据强转类型，可以向下强转，�
 * 首先是没有添加协变和逆变
 
 ```
-// 泛型名字是ObjectType
 @interface Person<ObjectType> : NSObject
 
 // 语言
-@property (nonatomic,strong) ObjectType language;
+@property (nonatomic, strong) ObjectType language;
 
 @end
 
@@ -71,7 +67,6 @@ __contravariant(逆变):用于泛型数据强转类型，可以向下强转，�
 * 添加了协变
 
 ```
-// 第一步 声明泛型
 // __covariant 子类转父类；泛型名字是ObjectType
 @interface Person<__covariant ObjectType> : NSObject
 
@@ -101,7 +96,6 @@ __contravariant(逆变):用于泛型数据强转类型，可以向下强转，�
 * 添加了逆变
 
 ```
-// 第一步 声明泛型
 // __contravariant 可以逆变,父类转子类   泛型名字是ObjectType
 @interface Person<__contravariant ObjectType> : NSObject
 
