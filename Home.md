@@ -57,7 +57,7 @@ Latest：[iOS 中的事件的产生和传递](https://github.com/iOS-Advanced/iO
 |:-------:|:-------:|:------|
 |Mac||[Mac 安装软件提示软件已损坏解决办法](https://github.com/iOS-Advanced/iOS-Advanced/wiki/Mac-%E5%AE%89%E8%A3%85%E8%BD%AF%E4%BB%B6%E6%8F%90%E7%A4%BA%E8%BD%AF%E4%BB%B6%E5%B7%B2%E6%8D%9F%E5%9D%8F%E8%A7%A3%E5%86%B3%E5%8A%9E%E6%B3%95)|
 |Charles||[Charles 之 http、https 配置](https://github.com/iOS-Advanced/iOS-Advanced/wiki/Charles%E4%B9%8Bhttp%E3%80%81https%E9%85%8D%E7%BD%AE)|
-
+|iTools||[神器 iTools 的巧妙使用](https://github.com/iOS-Advanced/iOS-Advanced/wiki/%E7%A5%9E%E5%99%A8-iTools-%E7%9A%84%E5%B7%A7%E5%A6%99%E4%BD%BF%E7%94%A8)|
 ----------------------------
 
 ## ♥️ 感谢
