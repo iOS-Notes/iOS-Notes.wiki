@@ -21,7 +21,7 @@ Latest：[浅析 NSTimer 和 CADisplayLink 内存泄漏](https://github.com/iOS-
 
 ----------------------------
 
-# git
+# :octocat: git
 
 | Project | Version | Article |
 |:-------:|:-------:|:------|
