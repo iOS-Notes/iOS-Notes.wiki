@@ -601,3 +601,23 @@ https代理配置必须要安装SSL证书
 
 ![Paste_Image.png](http://upload-images.jianshu.io/upload_images/588630-e4cb9ec7e55199fe.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
+MAC系统安装软件提示软件已损坏解决办法
+
+如果从第三方渠道下载的`Mac`软件，安装有时候会提示**"XXX软件已损坏，打不开，您应该将它移到废纸篓"**的提示，瞬间头大，仔细想肯定不会是`Mac`软件本身的问题，而是`Mac`系统的一个安全机制问题，按照如下方法操作，即打开安装使用`Mac`软件，再也不用头疼半天，一遍一遍的下载重试。
+
+* 首先需要打开系统偏好设置，选择安全与隐私；
+* 然后点击左下角锁形按钮，这时会提示需要输入用户名和密码；
+* 选择"任何来源"，然后点击允许来自任何来源，这样设置之后，再重新安装`Mac`软件，如果`Mac`软件本身没有问题，就不会出现"软件已损坏"的提示了。
+
+![image.png](http://upload-images.jianshu.io/upload_images/588630-09d20415e55c1bc0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+针对，`macOS Sierra`系统的说明
+
+若已安装了`macOS Sierra`则有可能会出现从第三方渠道下载安装的`Mac`软件**"XXX软件已损坏，打不开，您应该将它移到废纸篓"**的提示。原因是因为`macOS Sierra`系统屏蔽了任何来源的设置，需要打开"允许任何来源"才能安装。
+
+* 打开终端（按F4启动Launchpad，终端默认在“其他”中）
+* 输入代码：`sudo spctl --master-disable`
+* 按回车输入自己电脑密码，再次回车。
+* 打开系统偏好设置--->安全性与隐私，若显示任何来源，大功告成；
+
+终于解决了这头疼的问题。
