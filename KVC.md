@@ -16,8 +16,6 @@
 * 若是还没查到，那么如果类方法 accessInstanceVariablesDirectly 返回 YES，那么将在对象内部查找名为 `_<key>`、`_is<Key>`、`<key>`、`is<key>` 的实例变量。
 * 再没查到，调用 `valueForUndefinedKey:`。
 
-# `mutableArrayValueForKey:` 的实现方式：
-
 综上，**使用 KVC 访问属性的代价比直接使用存取方法性能开销要大**。
 
 # 值的正确性核查
