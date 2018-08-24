@@ -24,8 +24,7 @@ KVC 提供属性值确认的 API，它可以用来检查 set 的值是否正确�
 
 实现核查方法，为如下格式：`validate<Key>:error:`
 ```
-- (BOOL)validateName:(id *)ioValue error:(NSError **)outError
-{
+- (BOOL)validateName:(id *)ioValue error:(NSError **)outError {
     // The name must not be nil, and must be at least two characters long.
     if ((*ioValue == nil) || ([(NSString *)*ioValue length] < 2]) {
         if (outError != NULL) {
