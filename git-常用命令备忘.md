@@ -123,3 +123,8 @@ git push origin -u new-name
 ```
 git remote set-url origin [url]
 ```
+
+# 13.git强制push
+```
+git push -u origin master -f
+```
