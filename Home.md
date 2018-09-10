@@ -23,7 +23,7 @@ Latest：[iOS 中的事件的产生和传递](https://github.com/iOS-Advanced/iO
 
 | Project | Version | Article |
 |:-------:|:-------:|:------|
-|git||[git 奇技淫巧](https://github.com/iOS-Advanced/iOS-Advanced/wiki/Git-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%A4%87%E5%BF%98) |
+|git||[git 奇技淫巧](https://github.com/iOS-Advanced/iOS-Advanced/wiki/git-%E5%A5%87%E6%8A%80%E6%B7%AB%E5%B7%A7)|
 
 ----------------------------
 
