@@ -1,4 +1,5 @@
-# 添加 Tag
+# Tag
+## 添加 Tag
 
 例如：1.0.0
 
@@ -6,13 +7,13 @@
 git tag -a 1.0.0 -m "1.0.0 版本的备注信息."
 ```
 
-# 上传本地 Tag 到服务器
+## 推送所有 tag，同步到远程仓库：
 
 ```
 git push origin --tags
 ```
 
-# 删除本地 Tag
+## 删除本地 Tag
 
 例如：1.0.0
 
@@ -27,16 +28,36 @@ git push origin :refs/tags/1.0.0
 git push origin --delete tag 1.0.0
 ```
 
-# 删除已经合并到master的分支
+## 展示当前分支的最近的tag
+
+```
+git describe --tags --abbrev=0
+```
+
+## 默认 tag 是打在最近的一次 commit 上，如果需要指定 commit 打 tag：
+
+```
+git tag -a <version-number> -m "v1.0.0 发布(描述)" <commit-id>
+```
+
+# 分支
+## 删除已经合并到master的分支
 
 ```
 git branch --merged master | grep -v '^\*\|  master' | xargs -n 1 git branch -d
 ```
 
-# 列出远程服务器和本地的所有分支，以及分支上的最后提交
+## 列出远程服务器和本地的所有分支，以及分支上的最后提交
 
 ```
 git branch -vv
+```
+
+## 列出本地和远程分支
+
+-a参数相当于：all
+```
+git branch -a
 ```
 
 # 同步本地与远程分支
@@ -51,6 +72,13 @@ git fetch --p
 
 ```
 git fetch origin
+```
+
+# 列出所有远程服务器上的分支
+
+-r参数相当于：remote
+```
+git branch -r
 ```
 
 # 合并本地的最后两次 Commit
