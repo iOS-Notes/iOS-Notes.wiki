@@ -23,7 +23,7 @@ Latest：[iOS 中的事件的产生和传递](https://github.com/iOS-Advanced/iO
 
 | Project | Version | Article |
 |:-------:|:-------:|:------|
-|git||[git 常用命令备忘](https://github.com/iOS-Advanced/iOS-Advanced/wiki/Git-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%A4%87%E5%BF%98) |
+|git||[git 奇技淫巧](https://github.com/iOS-Advanced/iOS-Advanced/wiki/Git-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%A4%87%E5%BF%98) |
 
 ----------------------------
 
@@ -39,6 +39,10 @@ Latest：[iOS 中的事件的产生和传递](https://github.com/iOS-Advanced/iO
 
 | Project | Version | Article |
 |:-------:|:-------:|:------|
+|基础语法||[Python之 基础语法](https://github.com/sunjinshuai/Python/blob/master/Article/basic_grammar.md)|
+|基本数据类型||[Python之 标准数据类型](https://github.com/sunjinshuai/Python/blob/master/Article/basic_data_type.md)<br>[Python之 基本数据类型转换](https://github.com/sunjinshuai/Python/blob/master/Article/basic_data_type.md)|
+|List||[Python之 List](https://github.com/sunjinshuai/Python/blob/master/Article/list.md)|
+|Tuple||[Python之 Tuple](https://github.com/sunjinshuai/Python/blob/master/Article/tuple.md)|
 
 ----------------------------
 
