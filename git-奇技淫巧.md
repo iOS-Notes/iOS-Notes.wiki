@@ -1,10 +1,9 @@
-
 # 添加 Tag
 
-例如：2.333
+例如：1.0.0
 
 ```
-git tag -a 2.333 -m "2.333 版本的备注信息."
+git tag -a 1.0.0 -m "1.0.0 版本的备注信息."
 ```
 
 # 上传本地 Tag 到服务器
@@ -15,17 +14,29 @@ git push origin --tags
 
 # 删除本地 Tag
 
-例如：2.333
+例如：1.0.0
 
 ```
-git tag -d 2.333
+git tag -d 1.0.0
 ```
 
 这时可以趁机同时删除远程 Tag
 
 ```
-git push origin :refs/tags/2.333
-git push origin --delete tag 2.333
+git push origin :refs/tags/1.0.0
+git push origin --delete tag 1.0.0
+```
+
+# 删除已经合并到master的分支
+
+```
+git branch --merged master | grep -v '^\*\|  master' | xargs -n 1 git branch -d
+```
+
+# 列出远程服务器和本地的所有分支，以及分支上的最后提交
+
+```
+git branch -vv
 ```
 
 # 同步本地与远程分支
@@ -34,6 +45,12 @@ git push origin --delete tag 2.333
 
 ```
 git fetch --p
+```
+
+# 更新远程跟踪分支
+
+```
+git fetch origin
 ```
 
 # 合并本地的最后两次 Commit
@@ -66,7 +83,7 @@ git remote remove origin
 git remote add origin https://git.coding.net/eyrefree/xxx.git
 ```
 
-# 1Push 本地分支到指定远程分支
+# Push 本地分支到指定远程分支
 
 例如：Push 本地当前分支到远程仓库 origin 的 master 分支
 
@@ -138,9 +155,4 @@ git reset <file-name>
 # 展示简化的commit历史
 ```
 git log --pretty=oneline --graph --decorate --all
-```
-
-# 删除所有的stash
-```
-git stash clear
 ```
