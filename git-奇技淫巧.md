@@ -1,5 +1,5 @@
 
-# 1.添加 Tag
+# 添加 Tag
 
 例如：2.333
 
@@ -7,13 +7,13 @@
 git tag -a 2.333 -m "2.333 版本的备注信息."
 ```
 
-# 2.上传本地 Tag 到服务器
+# 上传本地 Tag 到服务器
 
 ```
 git push origin --tags
 ```
 
-# 3.删除本地 Tag
+# 删除本地 Tag
 
 例如：2.333
 
@@ -28,7 +28,7 @@ git push origin :refs/tags/2.333
 git push origin --delete tag 2.333
 ```
 
-# 4.同步本地与远程分支
+# 同步本地与远程分支
 
 删除远程不存在的本地分支
 
@@ -36,37 +36,37 @@ git push origin --delete tag 2.333
 git fetch --p
 ```
 
-# 5.合并本地的最后两次 Commit
+# 合并本地的最后两次 Commit
 
 ```
 git reset --soft HEAD^git commit --amend
 ```
 
-# 6.修改上一次的 Commit 信息
+# 修改上一次的 Commit 信息
 
 ```
 git commit --amend
 ```
 
-# 7.撤销所有未提交的本地修改
+# 撤销所有未提交的本地修改
 
 ```
 git checkout .
 ```
 
-# 8.删除远程仓库地址
+# 删除远程仓库地址
 
 ```
 git remote remove origin
 ```
 
-# 9.添加远程仓库地址
+# 添加远程仓库地址
 
 ```
 git remote add origin https://git.coding.net/eyrefree/xxx.git
 ```
 
-# 10.Push 本地分支到指定远程分支
+# 1Push 本地分支到指定远程分支
 
 例如：Push 本地当前分支到远程仓库 origin 的 master 分支
 
@@ -74,7 +74,7 @@ git remote add origin https://git.coding.net/eyrefree/xxx.git
 git push -u origin master
 ```
 
-# 11.Git取消合并(merge)、暂存修改(stash)、回退到某个版本(reset)的使用方法
+# Git取消合并(merge)、暂存修改(stash)、回退到某个版本(reset)的使用方法
 
 例如：取消某次合并
 ```
@@ -103,7 +103,7 @@ git push origin HEAD --force  #强制提交
 注意：
 如果是撤销某次提交，可以用revert命令，git revert是生成一个新的提交来撤销某次提交，此次提交之前的commit都会被保留; git reset是回到某次提交，提交及之前的commit都会被保留，但是此次之后的修改都会被退回到暂存区。
 
-# 12.Git重命名仓库、修改远程仓库地址、修改仓库配置
+# Git重命名仓库、修改远程仓库地址、修改仓库配置
 
 给本地和远程仓库重命名
 
@@ -124,7 +124,23 @@ git push origin -u new-name
 git remote set-url origin [url]
 ```
 
-# 13.git强制push
+# git强制push
 ```
 git push -u origin master -f
+```
+
+# 把暂存区的指定file放到工作区中
+不添加参数，默认是-mixed
+```
+git reset <file-name>
+```
+
+# 展示简化的commit历史
+```
+git log --pretty=oneline --graph --decorate --all
+```
+
+# 删除所有的stash
+```
+git stash clear
 ```
