@@ -21,7 +21,7 @@ git push origin --tags
 git tag -d 1.0.0
 ```
 
-这时可以趁机同时删除远程 Tag
+删除远程标签需要先删除本地标签，再执行下面的命令：
 
 ```
 git push origin :refs/tags/1.0.0
