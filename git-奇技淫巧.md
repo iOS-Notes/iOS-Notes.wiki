@@ -65,14 +65,14 @@ git branch -vv
 git branch -a
 ```
 
-# 列出所有远程服务器上的分支
+## 列出所有远程服务器上的分支
 
 -r参数相当于：remote
 ```
 git branch -r
 ```
 
-# 同步本地与远程分支
+## 同步本地与远程分支
 
 删除远程不存在的本地分支
 
@@ -80,7 +80,7 @@ git branch -r
 git fetch --p
 ```
 
-# 更新远程跟踪分支
+## 更新远程跟踪分支
 
 ```
 git fetch origin
