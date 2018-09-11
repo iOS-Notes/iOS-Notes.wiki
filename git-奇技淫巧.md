@@ -167,12 +167,16 @@ git remote add origin <remote-url>
 git remote
 ```
 
-# Push 本地分支到指定远程分支
+# stash
 
-例如：Push 本地当前分支到远程仓库 origin 的 master 分支
-
+暂存命令stash使用
 ```
-git push -u origin master
+git stash #将本地修改暂时存储起来
+git stash list #查看暂存的信息
+git stash pop  #应用最近一次暂存的内容
+git stash apply stash@{1} #应用指定版本的暂存内容
+git stash clear  #清空暂存栈
+git checkout <stash@{n}> -- <file-path> #从stash中拿出某个文件的修改
 ```
 
 # Git取消合并(merge)、暂存修改(stash)、回退到某个版本(reset)的使用方法
@@ -185,15 +189,6 @@ git reset --merge #如果Git版本 >= 1.6.1
 注意：
 在合并之前要保证没有未提交的文件，如果有未提交的文件但现在又不想提交，用stash命令暂存。
 
-暂存命令stash使用
-```
-git stash #将本地修改暂时存储起来
-git stash list #查看暂存的信息
-git stash pop  #应用最近一次暂存的内容
-git stash apply stash@{1} #应用指定版本的暂存内容
-git stash clear  #清空暂存栈
-```
-
 回退到某个版本并应用指定的几次提交
 ```
 git reset --hard 1d7444 #回退到某个版本
@@ -203,27 +198,6 @@ git push origin HEAD --force  #强制提交
 ```
 注意：
 如果是撤销某次提交，可以用revert命令，git revert是生成一个新的提交来撤销某次提交，此次提交之前的commit都会被保留; git reset是回到某次提交，提交及之前的commit都会被保留，但是此次之后的修改都会被退回到暂存区。
-
-# Git重命名仓库、修改远程仓库地址、修改仓库配置
-
-给本地和远程仓库重命名
-
-```
-### 1.重命名本地分支
-git branch -m new-name  #如果当前在要重命名的分支
-git branch -m old-name new-name #如果当前不在要重命名的分支
-
-### 2.删除远程旧名称分支并且push新名称分支
-git push origin :old-name new-name
-
-### 3.关联新名称的本地分支和远程分支
-git push origin -u new-name
-```
-
-修改远程仓库地址
-```
-git remote set-url origin [url]
-```
 
 # git强制push
 ```
@@ -239,5 +213,12 @@ git reset <file-name>
 
 ```
 git checkout .
+```
+# Push 本地分支到指定远程分支
+
+例如：Push 本地当前分支到远程仓库 origin 的 master 分支
+
+```
+git push -u origin master
 ```
 
