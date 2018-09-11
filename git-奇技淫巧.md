@@ -41,6 +41,11 @@ git tag -a <version-number> -m "v1.0.0 发布(描述)" <commit-id>
 ```
 
 # 分支
+## 快速切换分支
+```
+git checkout -
+```
+
 ## 删除已经合并到master的分支
 
 ```
@@ -60,6 +65,13 @@ git branch -vv
 git branch -a
 ```
 
+# 列出所有远程服务器上的分支
+
+-r参数相当于：remote
+```
+git branch -r
+```
+
 # 同步本地与远程分支
 
 删除远程不存在的本地分支
@@ -74,11 +86,25 @@ git fetch --p
 git fetch origin
 ```
 
-# 列出所有远程服务器上的分支
-
--r参数相当于：remote
+## 创建并切换到本地分支
 ```
-git branch -r
+git checkout -b <branch-name>
+```
+
+## 创建并切换到远程分支
+```
+git checkout -b <branch-name> origin/<branch-name>
+```
+
+## 删除远程分支
+```
+git push origin --delete <remote-branchname>
+git push origin :<remote-branchname>
+```
+
+## 重命名本地分支
+```
+git branch -m <new-branch-name>
 ```
 
 # 合并本地的最后两次 Commit
