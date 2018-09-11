@@ -119,6 +119,11 @@ git reset --soft HEAD^git commit --amend
 git commit --amend
 ```
 
+## 查看指定路径文件代码是谁写的
+```
+git blame <file-name>
+```
+
 # 撤销所有未提交的本地修改
 
 ```
