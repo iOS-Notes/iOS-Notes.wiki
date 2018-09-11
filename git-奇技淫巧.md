@@ -145,22 +145,26 @@ git reset –hard <commit-id>  #彻底回退到指定commit-id的状态，暂存
 git blame <file-name>
 ```
 
-# 撤销所有未提交的本地修改
-
+# 远程仓库
+## 删除远程仓库地址
 ```
-git checkout .
-```
-
-# 删除远程仓库地址
-
-```
-git remote remove origin
+git remote remove origin <remote-url>
 ```
 
-# 添加远程仓库地址
+## 修改远程仓库的url
+```
+git remote set-url origin <URL>
+```
+
+## 增加远程仓库
 
 ```
-git remote add origin https://git.coding.net/eyrefree/xxx.git
+git remote add origin <remote-url>
+```
+
+## 列出所有远程仓库
+```
+git remote
 ```
 
 # Push 本地分支到指定远程分支
@@ -230,5 +234,10 @@ git push -u origin master -f
 不添加参数，默认是-mixed
 ```
 git reset <file-name>
+```
+# 撤销所有未提交的本地修改
+
+```
+git checkout .
 ```
 
