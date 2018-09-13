@@ -32,6 +32,12 @@
 
 由于 `NSNotification` 属性都是只读的，如果要创建通知则要用下面 `NSNotification(NSNotificationCreation)` 分类相应的方法进行初始化；
 
+`NSNotification` 不能通过 `init` 实例化，比如
+```
+NSNotification *notif = [[NSNotification alloc] init];
+```
+![image.png](https://upload-images.jianshu.io/upload_images/588630-2bed56fa70c000ad.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
 ```
 @interface NSNotification (NSNotificationCreation)
 + (instancetype)notificationWithName:(NSString *)aName object:(nullable id)anObject;
