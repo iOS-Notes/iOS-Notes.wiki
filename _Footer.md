@@ -1,5 +1,6 @@
 请问前后台切换，会发生些什么，系统哪些方法会被调用，Viewcontroller哪些方法会被调用？
 * 在不考虑 APP 在后台被 kill 的情况：
+
 进入后台:
 applicationWillResignActive，点击 Home 键，app 开始准备进入后台，这个时候会进入该回调，意味着 app 被挂起，进程即将失去活跃。经过不严谨的测试，大约有 10 分钟左右的时间用来处理事务。
 applicationDidEnterBackground，当 applicationWillResignActive 回调方法完全执行完毕后，会进入 applicationDidEnterBackground 。
@@ -9,6 +10,7 @@ applicationWillEnterForeground，在 app 未被杀死的情况下，点击 icon 
 applicationDidBecomeActive，当 applicationWillEnterForeground 执行完毕后，会进入 applicationDidBecomeActive 回调，正式回归活跃。
 
 * 如果考虑 APP 在后台被 kill 的情况：
+
 进入后台后，如果没有后台运行权限及功能，可能在一段时间后被系统 kill 掉，再次进入app后，会重新进入启动流程。
 main() 函数，这个阶段一般是 可执行 .o 文件，动态库加载，objc 类注册，category 类注册，selector 唯一性检查，+(void)load 方法，C++ 静态全局变量的创建等。
 didFinishLaunchingWithOptions，用户点击 icon 启动 app，或者被 kill 后以任何方式进入 app，在 main() 执行后，会进入 didFinishLaunchingWithOptions 回调，处理首屏渲染，以及其他业务相关的事件，例如监听事件，配置文件读写或者 SDK 初始化等等。
