@@ -12,6 +12,7 @@ applicationDidBecomeActive，当 applicationWillEnterForeground 执行完毕后�
 * 如果考虑 APP 在后台被 kill 的情况：
 
 进入后台后，如果没有后台运行权限及功能，可能在一段时间后被系统 kill 掉，再次进入app后，会重新进入启动流程。
+
 main() 函数，这个阶段一般是 可执行 .o 文件，动态库加载，objc 类注册，category 类注册，selector 唯一性检查，+(void)load 方法，C++ 静态全局变量的创建等。
 didFinishLaunchingWithOptions，用户点击 icon 启动 app，或者被 kill 后以任何方式进入 app，在 main() 执行后，会进入 didFinishLaunchingWithOptions 回调，处理首屏渲染，以及其他业务相关的事件，例如监听事件，配置文件读写或者 SDK 初始化等等。
 applicationDidBecomeActive，在 didFinishLaunchingWithOptions 方法作用域结束后，会进入 applicationDidBecomeActive 回调，也正式意味着 app 已经处于活跃状态。
