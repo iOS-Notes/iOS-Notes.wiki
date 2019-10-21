@@ -1,4 +1,5 @@
-在不考虑 APP 在后台被 kill 的情况：
+在不考虑 APP 在后台被 kill 的情况：<br/>
+
 进入后台:
 
 方法 | 作用
@@ -11,8 +12,8 @@
 
 方法 | 作用
 :-------------:|:-------------:
- `applicationWillEnterForeground` |  在 app 未被杀死的情况下，点击 icon 再次进入 app，<br/> 重新回到前台之前会先进入 `applicationWillEnterForeground` 回调
- `applicationDidBecomeActive` | 当 `applicationWillEnterForeground` 执行完毕后，<br/>会进入 applicationDidBecomeActive 回调，正式回归活跃。
+`applicationWillEnterForeground` |  在 app 未被杀死的情况下，点击 icon 再次进入 app，<br/> 重新回到前台之前会先进入 `applicationWillEnterForeground` 回调
+`applicationDidBecomeActive` | 当 `applicationWillEnterForeground` 执行完毕后，<br/>会进入 applicationDidBecomeActive 回调，正式回归活跃。
 
 
 前后台切换，主要的坑点在于：VC中并没函数会调用，尤其注意：VC 相关的 Appear 和 Disappear 函数并不会被调用。想在VC中监听切换，只能监听通知，每个在appdelegate的生命代理方法都有对应的通知。
