@@ -1,5 +1,6 @@
 在不考虑 APP 在后台被 kill 的情况：
 进入后台:
+
 方法 | 作用
 :-------------:|:-------------:
 `applicationWillResignActive` | 点击 Home 键，app 开始准备进入后台，<br/>这个时候会进入该回调，意味着 app 被挂起，进程即将失去活跃。<br/>经过不严谨的测试，大约有 10 分钟左右的时间用来处理事务。
@@ -7,6 +8,7 @@
 
 
 进入前台:
+
 方法 | 作用
 :-------------:|:-------------:
  `applicationWillEnterForeground` |  在 app 未被杀死的情况下，点击 icon 再次进入 app，<br/> 重新回到前台之前会先进入 `applicationWillEnterForeground` 回调
